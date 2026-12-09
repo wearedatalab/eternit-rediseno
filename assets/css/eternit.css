@@ -1965,6 +1965,36 @@ html:has(.p-portal) { scroll-padding-top: 90px; }
 .tq-calc__veces { position: absolute; right: -10px; top: -10px; padding: var(--espacio-1) var(--espacio-3); border-radius: 99px; background: var(--rojo); color: var(--blanco); font: 800 var(--texto-chico) var(--f-display); white-space: nowrap; }
 .tq-calc__reco { font: 760 var(--titulo-4)/1.25 var(--f-display); }
 .tq-calc .calc__principal strong { font-size: var(--cifra); }
+/* La cuenta de Eternit (Calculadora_de_tanques.xlsx): consumo diario, reserva total y las opciones de almacenamiento */
+.tq-calc__cifras { display: grid; gap: var(--espacio-3); }
+.tq-calc__diario { color: rgb(255 253 249 / .78); font-size: var(--texto-base); }
+.tq-calc__diario b { margin-left: var(--espacio-2); color: var(--blanco); font: 800 var(--titulo-4) var(--f-display); font-variant-numeric: tabular-nums; }
+.tq-opciones { width: 100%; min-width: 0; display: grid; gap: var(--espacio-3); margin: 0; padding: 0; border: 0; }
+.tq-opciones legend { padding: 0; font: 800 var(--titulo-4)/1.2 var(--f-display); }
+.tq-opciones__nota { color: rgb(255 253 249 / .72); font-size: var(--texto-chico); }
+.tq-opciones__lista { display: grid; gap: var(--espacio-2); }
+.tq-opcion { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'cap n' 'det det' 'sellos sellos'; align-items: center; gap: var(--espacio-1) var(--espacio-4); padding: var(--espacio-3) var(--espacio-4); border-radius: var(--radio-4); background: rgb(255 253 249 / .06); box-shadow: inset 0 0 0 1px rgb(255 253 249 / .1); cursor: pointer; transition: background-color var(--duracion-corta) var(--ease); }
+.tq-opcion:hover { background: rgb(255 253 249 / .12); }
+.tq-opcion input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tq-opcion__cap { grid-area: cap; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--espacio-1) var(--espacio-2); }
+.tq-opcion__cap strong { font: 800 var(--titulo-4)/1.1 var(--f-display); font-variant-numeric: tabular-nums; }
+.tq-opcion__cap small { color: rgb(255 253 249 / .72); font-size: var(--texto-chico); }
+.tq-opcion__n { grid-area: n; font-size: var(--texto-chico); text-align: right; white-space: nowrap; }
+.tq-opcion__n b { font: 800 var(--titulo-3)/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.tq-opcion__det { grid-area: det; display: flex; flex-wrap: wrap; gap: var(--espacio-1) var(--espacio-4); color: rgb(255 253 249 / .75); font-size: var(--texto-chico); }
+.tq-opcion__det b { color: var(--blanco); font-variant-numeric: tabular-nums; }
+.tq-opcion__sellos { grid-area: sellos; display: flex; flex-wrap: wrap; gap: var(--espacio-1); }
+.tq-opcion__sellos:empty { display: none; }
+.tq-opcion__sellos em { padding: 2px var(--espacio-2); border-radius: 99px; background: var(--rojo); color: var(--blanco); font: 700 var(--texto-etiqueta)/1.5 var(--f-sans); font-style: normal; }
+/* La opción elegida va en blanco, como las demás elecciones de la calculadora */
+.tq-opcion:has(input:checked) { background: var(--blanco); color: var(--tinta); box-shadow: none; }
+.tq-opcion:has(input:checked) :is(.tq-opcion__cap small, .tq-opcion__det) { color: var(--gris); }
+.tq-opcion:has(input:checked) .tq-opcion__det b { color: var(--tinta); }
+.tq-opcion:has(input:focus-visible) { outline: 3px solid var(--rojo-claro); outline-offset: 2px; }
+/* No cabe en la altura libre indicada: queda a la vista, pero no se puede elegir */
+.tq-opcion--no { opacity: .55; cursor: not-allowed; }
+.tq-opcion--no input { cursor: not-allowed; }
+.tq-opcion--no .tq-opcion__sellos em { background: rgb(255 253 249 / .16); }
 
 /* Conexiones: esquema ilustrativo y accesorios */
 .tq-conex { max-width: var(--max); margin-inline: auto; padding: 0 var(--margen) clamp(var(--espacio-12), 6vw, var(--espacio-20)); }

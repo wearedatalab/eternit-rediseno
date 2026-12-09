@@ -684,19 +684,24 @@
   }
 
   /* ---------- Agua: litros de reserva ---------- */
+  // La misma cuenta de la calculadora de tanques de Eternit (Calculadora_de_tanques.xlsx; la completa, con todas las
+  // opciones, está en la ficha del tanque): reserva = personas × litros por persona al día × días, y para cada
+  // capacidad, tanques iguales redondeados hacia arriba. Aquí se dice la de menos tanques y, entre esas, la de menos
+  // excedente. Litros por persona de 1 a 10.000, como en la hoja.
   const litros = $('[data-litros]');
   if (litros) {
-    const TANQUES = [[250, 'el tanque de 250 litros (o el Mini, si falta altura)'], [500, 'el tanque de 500 litros'], [750, 'el tanque tipo botella de 750 litros'], [1000, 'el tanque de 1.000 litros'], [1100, 'el tanque tipo botella de 1.100 litros'], [2000, 'el tanque de 2.000 litros'], [6000, 'el tanque de 6.000 litros']];
+    const TANQUES = [[6000, 'tanque de 6.000 litros'], [2000, 'tanque de 2.000 litros'], [1100, 'tanque tipo botella de 1.100 litros'], [1000, 'tanque de 1.000 litros'], [750, 'tanque tipo botella de 750 litros'], [500, 'tanque de 500 litros'], [250, 'tanque de 250 litros']];
     const val = (n) => +$(`[name="${n}"]`, litros).value;
     const poner = (k, v) => { $(`[data-l="${k}"]`, litros).textContent = v; };
     const calcular = () => {
-      const personas = val('personas'), dias = val('dias'), consumo = val('consumo') || 100;
+      const personas = val('personas'), dias = val('dias'), consumo = Math.min(10000, Math.max(1, Math.round(val('consumo')) || 100));
       const necesita = personas * dias * consumo;
-      const t = TANQUES.find(([c]) => c >= necesita);
+      const [c, nombre, k] = TANQUES.map(([cap, t]) => [cap, t, Math.ceil(necesita / cap)])
+        .sort((a, b) => a[2] - b[2] || (a[2] * a[0] - necesita) - (b[2] * b[0] - necesita))[0];
       poner('personasTxt', personas); poner('diasTxt', dias);
       poner('litros', `${necesita.toLocaleString('es-CO')} L`);
-      poner('reco', t ? `Te sirve ${t[1]}.` : 'Necesitas más de 6.000 litros: combina tanques o habla con un asesor.');
-      $('[data-l="nivel"]', litros).style.setProperty('--nivel', `${Math.min(100, (necesita / (t ? t[0] : 6000)) * 100)}%`);
+      poner('reco', k === 1 ? `Te sirve el ${nombre}${c === 250 ? ' (o el Mini, si falta altura)' : ''}.` : `Te sirven ${k.toLocaleString('es-CO')} ${nombre.replace(/^tanque/, 'tanques')}.`);
+      $('[data-l="nivel"]', litros).style.setProperty('--nivel', `${Math.min(100, (necesita / (k * c)) * 100)}%`);
     };
     litros.addEventListener('input', calcular);
     calcular();
