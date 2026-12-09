@@ -1702,9 +1702,13 @@ html:has(.p-portal) { scroll-padding-top: 90px; }
 /* Encabezado: texto y muestrario de acabados (cada muestra deja elegido su acabado en la herramienta) */
 .vz-hero__in { max-width: var(--max); margin-inline: auto; padding: var(--espacio-2) var(--margen) clamp(var(--espacio-12), 6vw, var(--espacio-20)); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(var(--espacio-8), 5vw, var(--espacio-16)); align-items: center; }
 .vz-hero__texto { display: grid; gap: var(--espacio-6); justify-items: start; }
-.vz-hero__texto .etiqueta { margin-bottom: 0; }
 .vz-hero__titulo { max-width: 15ch; font-size: var(--titulo-1); font-weight: 800; font-stretch: 106%; line-height: 1.02; letter-spacing: -.035em; }
 .vz-hero__titulo em { font-style: normal; color: var(--rojo); }
+/* «Simulador de ambientes»: el nombre de la herramienta abre el título, en una pastilla roja bien visible
+   (blanco sobre rojo: 5,3:1) */
+.vz-hero__nombre { display: flex; align-items: center; gap: var(--espacio-3); width: fit-content; margin-bottom: var(--espacio-4); padding: var(--espacio-2) var(--espacio-6) var(--espacio-2) var(--espacio-2); border-radius: 99px; background: var(--rojo); color: var(--blanco); box-shadow: 0 12px 28px rgb(214 17 24 / .28); font: 800 var(--titulo-4)/1.1 var(--f-display); font-stretch: 100%; letter-spacing: -.01em; white-space: nowrap; }
+.vz-hero__nombre-ico { width: 40px; height: 40px; display: grid; place-items: center; flex: none; border-radius: 50%; background: var(--blanco); color: var(--rojo); }
+.vz-hero__nombre-ico .ico { width: 22px; height: 22px; }
 .vz-hero__bajada { max-width: 52ch; color: var(--gris); font-size: var(--texto-grande); }
 .vz-hero__acciones { display: flex; flex-wrap: wrap; gap: var(--espacio-3); }
 .vz-hero__acciones .btn .ico { width: 20px; height: 20px; }
